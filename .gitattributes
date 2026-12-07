@@ -1,0 +1,14 @@
+# Written by MacFree GitHub.
+# Store every file byte-for-byte as it is on disk. Without this,
+# git's CRLF handling can corrupt binaries and shell scripts.
+* -text
+
+# Shell scripts must keep LF endings or macOS fails with
+# 'bad interpreter: /bin/bash^M' during the Xcode build phase.
+*.sh      text eol=lf
+*.command text eol=lf
+
+# Only files that exceed GitHub's 100 MiB hard limit. Broad
+# patterns are avoided on purpose: LFS storage on GitHub is
+# not reclaimable without deleting the repository.
+Libraries/libiPhone-lib.a filter=lfs diff=lfs merge=lfs -text

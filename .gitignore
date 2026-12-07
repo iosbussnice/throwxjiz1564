@@ -1,0 +1,12 @@
+# Written by MacFree GitHub. Deliberately minimal: Bitrise builds
+# from the working tree, so almost everything must be committed.
+#
+# Every directory pattern is ANCHORED with a leading slash. An
+# unanchored 'build/' matches a directory of that name at ANY
+# depth, which excludes Il2CppOutputProject/IL2CPP/build - a real
+# part of the export that the iOS build needs.
+.DS_Store
+xcuserdata/
+*.xcuserstate
+/DerivedData/
+/build/
